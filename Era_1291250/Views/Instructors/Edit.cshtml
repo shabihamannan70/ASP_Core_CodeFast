@@ -1,0 +1,66 @@
+﻿@model Era_1291250.Models.Instructor
+
+<h2>Edit Instructor</h2>
+
+<div class="row">
+    <div class="col-8">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="InstructorId" />
+
+            <div class="form-group mb-2">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-2">
+                <label asp-for="Phone"></label>
+                <input asp-for="Phone" class="form-control" />
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-2">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <!-- Current Photo -->
+            <div class="form-group mb-2">
+                <label asp-for="Photo"></label>
+                <input asp-for="Photo" id="Photo" name="Photo" class="form-control" type="file" accept="image/*" onchange="previewImage(this)" />
+            </div>
+
+            <div class="form-group mb-2">
+                <label asp-for="CourseId"></label>
+                <select asp-for="CourseId" asp-items="@(new SelectList(ViewBag.Courses, "CourseId", "Name"))" class="form-control">
+                    <option>Select Course</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+
+    <!-- Preview New Photo -->
+    <div class="col-4">
+
+        <div class="text-center">
+            <img id="imgPreview" src="~/Images/@Model.Photo" style="width: 200px; height: 220px; border: 1px solid #ddd; padding: 5px;" />
+        </div>
+    </div>
+</div>
+
+<script>
+    
+    function previewImage(input) {
+                if (input.files && input.files[0]) {
+                    var reader = new FileReader();
+                    reader.onload = function (e) {
+                        $('#imgPreview').attr('src', e.target.result);
+                    }
+                    reader.readAsDataURL(input.files[0]);
+                }
+            }
+</script>

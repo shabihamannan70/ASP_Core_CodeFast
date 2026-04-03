@@ -1,0 +1,27 @@
+﻿@model IEnumerable<Era_1291250.Models.Instructor>
+
+<div class="row">
+    @foreach (var instructor in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100  shadow-sm">
+                <div class="card-header text-center bg-light">
+                    <img src="~/Images/@instructor.Photo" alt="Photo" class="card-img-top" style="width:180px;height:200px; object-fit:cover;" />
+                    
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li><h5 class="fw-bold">@instructor.Name</h5></li>
+                        <li><b>📞 Phone:</b> @instructor.Phone</li>
+                        <li><b>✉️ Email:</b> @instructor.Email</li>
+                        <li><b>📘 Course:</b> @instructor.Course?.Name</li>
+                    </ul>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <a asp-action="Edit" asp-route-id="@instructor.InstructorId" class="btn btn-outline-success btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@instructor.InstructorId" class="btn btn-outline-danger btn-sm">Delete</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
