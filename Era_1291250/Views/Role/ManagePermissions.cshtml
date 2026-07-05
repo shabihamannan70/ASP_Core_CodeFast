@@ -1,0 +1,81 @@
+@model Era_1291250.Models.ManageRolePermissionsViewModel
+
+@{
+    ViewData["Title"] = "Manage Permissions";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="premium-card">
+                <div class="premium-card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0 fw-bold">Manage Permissions</h4>
+                    <span class="badge bg-light text-primary fs-6 px-3 py-2 rounded-pill shadow-sm">Role: @Model.RoleName</span>
+                </div>
+                
+                <form asp-controller="Role" asp-action="ManagePermissions" method="post">
+                    <input type="hidden" asp-for="RoleId" />
+                    <input type="hidden" asp-for="RoleName" />
+
+                    <div class="premium-card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-premium mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="ps-4">Module</th>
+                                        <th class="text-center">View</th>
+                                        <th class="text-center">Create</th>
+                                        <th class="text-center">Edit</th>
+                                        <th class="text-center">Delete</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        // Group the claims by module name
+                                        var groupedClaims = Model.RoleClaims
+                                            .GroupBy(c => c.Value.Split('.')[1])
+                                            .ToList();
+                                    }
+
+                                    @for (int i = 0; i < Model.RoleClaims.Count; i++)
+                                    {
+                                        <input type="hidden" asp-for="RoleClaims[i].Type" />
+                                        <input type="hidden" asp-for="RoleClaims[i].Value" />
+                                    }
+
+                                    @foreach (var group in groupedClaims)
+                                    {
+                                        <tr>
+                                            <td class="ps-4 align-middle"><strong class="text-primary">@group.Key</strong></td>
+                                            @foreach (var action in new[] { "View", "Create", "Edit", "Delete" })
+                                            {
+                                                var claimIndex = Model.RoleClaims.ToList().FindIndex(c => c.Value == $"Permissions.{group.Key}.{action}");
+                                                if (claimIndex != -1)
+                                                {
+                                                    <td class="text-center align-middle">
+                                                        <div class="form-check d-inline-block m-0">
+                                                            <input type="checkbox" asp-for="RoleClaims[claimIndex].Selected" class="form-check-input" style="width: 1.5em; height: 1.5em;" />
+                                                        </div>
+                                                    </td>
+                                                }
+                                                else
+                                                {
+                                                    <td></td>
+                                                }
+                                            }
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer bg-white border-top-0 p-4 d-flex justify-content-between align-items-center rounded-bottom">
+                        <a asp-action="Index" class="btn btn-outline-secondary px-4 rounded-pill">Cancel</a>
+                        <button type="submit" class="btn btn-premium px-5 rounded-pill"><i class="bi bi-shield-check me-2"></i> Save Permissions</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

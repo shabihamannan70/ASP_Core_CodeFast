@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Era_1291250.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -9,12 +9,16 @@ namespace Era_1291250.Controllers
     public class TraineesController : Controller
     {
         private readonly TraineeDbContext _context;
-        public TraineesController(TraineeDbContext context)
+        private readonly IAuthorizationService _authorizationService;
+        
+        public TraineesController(TraineeDbContext context, IAuthorizationService authorizationService)
         {
             _context = context;
+            _authorizationService = authorizationService;
         }
 
 
+        [Authorize(Policy = Era_1291250.Constants.Permissions.Trainees.View)]
         public async Task<IActionResult> Index()
         {
             var trainees = await _context.Trainees
@@ -89,6 +93,17 @@ namespace Era_1291250.Controllers
         [HttpPost]
         public async Task<IActionResult> Save(Trainee trainee, IFormFile? photo, int[] selectedCourses, int?[] selectedInstructors)
         {
+            if (trainee.TraineeId > 0)
+            {
+                var authResult = await _authorizationService.AuthorizeAsync(User, Era_1291250.Constants.Permissions.Trainees.Edit);
+                if (!authResult.Succeeded) return Forbid();
+            }
+            else
+            {
+                var authResult = await _authorizationService.AuthorizeAsync(User, Era_1291250.Constants.Permissions.Trainees.Create);
+                if (!authResult.Succeeded) return Forbid();
+            }
+
             using var transaction = await _context.Database.BeginTransactionAsync();
             try
             {
@@ -170,6 +185,7 @@ namespace Era_1291250.Controllers
         }
 
         [HttpPost]
+        [Authorize(Policy = Era_1291250.Constants.Permissions.Trainees.Delete)]
         public async Task<IActionResult> Delete(int id)
         {
             var trainee = await _context.Trainees.FindAsync(id);

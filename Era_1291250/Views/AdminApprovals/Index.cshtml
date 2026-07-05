@@ -1,0 +1,138 @@
+@model Era_1291250.Models.PendingApprovalsViewModel
+@{
+    ViewData["Title"] = "Pending Profile Edit Approvals";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Pending Profile Updates</h2>
+    </div>
+
+    @if (TempData["msg"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["msg"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="premium-table-container mb-5">
+        <h4 class="fw-bold mb-3 px-2">Instructor Requests</h4>
+        
+        @if (!Model.PendingInstructorRequests.Any())
+        {
+            <div class="alert alert-light border shadow-sm mx-2">
+                <i class="bi bi-info-circle me-2"></i> No pending instructor updates.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-premium mb-0">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Instructor Name</th>
+                            <th>Requested Changes</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var req in Model.PendingInstructorRequests)
+                        {
+                            <tr>
+                                <td class="align-middle">@req.RequestDate.ToString("MMM dd, yyyy HH:mm")</td>
+                                <td class="fw-bold text-primary align-middle">@req.Instructor?.Name <span class="badge bg-secondary ms-1">Current</span></td>
+                                <td class="align-middle">
+                                    <ul class="list-unstyled mb-0 bg-light p-2 rounded">
+                                        @if (req.RequestedName != req.Instructor?.Name)
+                                        {
+                                            <li><strong class="text-muted">Name:</strong> @req.RequestedName</li>
+                                        }
+                                        @if (req.RequestedPhone != req.Instructor?.Phone)
+                                        {
+                                            <li><strong class="text-muted">Phone:</strong> @req.RequestedPhone</li>
+                                        }
+                                        @if (!string.IsNullOrEmpty(req.RequestedPhoto))
+                                        {
+                                            <li><strong class="text-muted">Photo:</strong> <span class="badge bg-info">New Photo</span></li>
+                                        }
+                                    </ul>
+                                </td>
+                                <td class="text-end align-middle">
+                                    <form method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" asp-action="ApproveInstructor" asp-route-id="@req.Id" class="btn btn-sm btn-success rounded-pill px-3 me-1"><i class="bi bi-check-lg"></i> Approve</button>
+                                        <button type="submit" asp-action="RejectInstructor" asp-route-id="@req.Id" class="btn btn-sm btn-danger rounded-pill px-3"><i class="bi bi-x-lg"></i> Reject</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    <div class="premium-table-container">
+        <h4 class="fw-bold mb-3 px-2">Trainee (Student) Requests</h4>
+        
+        @if (!Model.PendingTraineeRequests.Any())
+        {
+            <div class="alert alert-light border shadow-sm mx-2">
+                <i class="bi bi-info-circle me-2"></i> No pending trainee updates.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-premium mb-0">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Trainee Name</th>
+                            <th>Requested Changes</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var req in Model.PendingTraineeRequests)
+                        {
+                            <tr>
+                                <td class="align-middle">@req.RequestDate.ToString("MMM dd, yyyy HH:mm")</td>
+                                <td class="fw-bold text-primary align-middle">@req.Trainee?.Name <span class="badge bg-secondary ms-1">Current</span></td>
+                                <td class="align-middle">
+                                    <ul class="list-unstyled mb-0 bg-light p-2 rounded">
+                                        @if (req.RequestedName != req.Trainee?.Name)
+                                        {
+                                            <li><strong class="text-muted">Name:</strong> @req.RequestedName</li>
+                                        }
+                                        @if (req.RequestedPhone != req.Trainee?.Phone)
+                                        {
+                                            <li><strong class="text-muted">Phone:</strong> @req.RequestedPhone</li>
+                                        }
+                                        @if (req.RequestedDateOfBirth.HasValue && req.RequestedDateOfBirth.Value != req.Trainee?.DateOfBirth)
+                                        {
+                                            <li><strong class="text-muted">DOB:</strong> @req.RequestedDateOfBirth.Value.ToString("MMM dd, yyyy")</li>
+                                        }
+                                        @if (!string.IsNullOrEmpty(req.RequestedPhoto))
+                                        {
+                                            <li><strong class="text-muted">Photo:</strong> <span class="badge bg-info">New Photo</span></li>
+                                        }
+                                    </ul>
+                                </td>
+                                <td class="text-end align-middle">
+                                    <form method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" asp-action="ApproveTrainee" asp-route-id="@req.Id" class="btn btn-sm btn-success rounded-pill px-3 me-1"><i class="bi bi-check-lg"></i> Approve</button>
+                                        <button type="submit" asp-action="RejectTrainee" asp-route-id="@req.Id" class="btn btn-sm btn-danger rounded-pill px-3"><i class="bi bi-x-lg"></i> Reject</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,68 @@
+@model Era_1291250.Models.Trainee
+@{
+    ViewData["Title"] = "Edit Trainee Profile";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="premium-card">
+                <div class="premium-card-header">
+                    <h4 class="mb-0 fw-bold">Edit Profile Request</h4>
+                </div>
+                
+                <div class="premium-card-body">
+                    <div class="alert alert-info border-info shadow-sm mb-4 d-flex align-items-center">
+                        <i class="bi bi-info-circle-fill fs-4 me-3"></i>
+                        <div>Changes will be submitted to an administrator for approval before they become visible.</div>
+                    </div>
+
+                    <form asp-action="EditTrainee" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger shadow-sm"></div>
+                        
+                        <input type="hidden" asp-for="TraineeId" />
+                        
+                        <div class="form-group mb-3">
+                            <label asp-for="Email" class="form-label fw-bold"></label>
+                            <input asp-for="Email" class="form-control bg-light" readonly />
+                            <span class="form-text text-muted small"><i class="bi bi-lock me-1"></i> Email cannot be changed as it is linked to your login account.</span>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Name" class="form-label fw-bold"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+                        
+                        <div class="form-group mb-3">
+                            <label asp-for="DateOfBirth" class="form-label fw-bold"></label>
+                            <input asp-for="DateOfBirth" type="date" class="form-control" />
+                            <span asp-validation-for="DateOfBirth" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Phone" class="form-label fw-bold"></label>
+                            <input asp-for="Phone" class="form-control" />
+                            <span asp-validation-for="Phone" class="text-danger small"></span>
+                        </div>
+                        
+                        <div class="form-group mb-4">
+                            <label class="form-label fw-bold">Upload New Photo (Optional)</label>
+                            <input type="file" name="photo" class="form-control" accept="image/*" />
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4 rounded-pill">Cancel</a>
+                            <button type="submit" class="btn btn-premium px-4 rounded-pill"><i class="bi bi-send me-1"></i> Submit Request</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

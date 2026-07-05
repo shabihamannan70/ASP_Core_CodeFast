@@ -1,12 +1,13 @@
-﻿using Era_1291250.Data;
+using Era_1291250.Data;
 using Era_1291250.Models;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+
+using Microsoft.AspNetCore.Authorization;
+using Era_1291250.Constants;
 
 namespace Era_1291250.Controllers
 {
-    [Authorize(Roles = "Admin")]
-
+    [Authorize]
     public class InstructorsController : Controller
     {
         private readonly TraineeDbContext _context;
@@ -15,11 +16,17 @@ namespace Era_1291250.Controllers
         { 
             _context = context; 
         }
+
+        // GET: Instructors
+        [Authorize(Policy = Permissions.Instructors.View)]
         public IActionResult Index()
         {
             // This will render the InstructorList View Component
             return View();
         }
+
+        // GET: Instructors/Create
+        [Authorize(Policy = Permissions.Instructors.Create)]
         [HttpGet]
         public IActionResult Create()
         {
@@ -29,7 +36,9 @@ namespace Era_1291250.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(Instructor instructor, IFormFile photo)
+        [ValidateAntiForgeryToken]
+        [Authorize(Policy = Permissions.Instructors.Create)]
+        public async Task<IActionResult> Create([Bind("InstructorId,Name,Phone,Email,Photo,CourseId")] Instructor instructor, IFormFile photo)
         {
             if (ModelState.IsValid)
             {
@@ -60,6 +69,7 @@ namespace Era_1291250.Controllers
         }
 
         [HttpGet]
+        [Authorize(Policy = Permissions.Instructors.Edit)]
         public async Task<IActionResult> Edit(int id)
         {
             var instructor = await _context.Instructors.FindAsync(id);
@@ -73,7 +83,9 @@ namespace Era_1291250.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Edit(Instructor instructor, IFormFile? photo)
+        [ValidateAntiForgeryToken]
+        [Authorize(Policy = Permissions.Instructors.Edit)]
+        public async Task<IActionResult> Edit(int id, [Bind("InstructorId,Name,Phone,Email,Photo,CourseId")] Instructor instructor, IFormFile? photo)
         {
             if (ModelState.IsValid)
             {
@@ -115,7 +127,20 @@ namespace Era_1291250.Controllers
             return View(instructor);
         }
 
+        // GET: Instructors/Details/5
+        [Authorize(Policy = Permissions.Instructors.View)]
+        public async Task<IActionResult> Details(int? id)
+        {
+            var instructor = await _context.Instructors.FindAsync(id);
+            if (instructor == null)
+            {
+                return NotFound();
+            }
+            return View(instructor);
+        }
+
         [HttpGet]
+        [Authorize(Policy = Permissions.Instructors.Delete)]
         public async Task<IActionResult> Delete(int id)
         {
             var instructor = await _context.Instructors.FindAsync(id);
@@ -126,7 +151,10 @@ namespace Era_1291250.Controllers
             return View(instructor); // shows confirmation page
         }
 
+        // POST: Instructors/Delete/5
         [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        [Authorize(Policy = Permissions.Instructors.Delete)]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var instructor = await _context.Instructors.FindAsync(id);

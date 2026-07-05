@@ -1,123 +1,125 @@
-﻿@model IEnumerable<Era_1291250.Models.Trainee>
+@model IEnumerable<Era_1291250.Models.Trainee>
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Trainees";
 }
 
-<h1 class="display-4">Trainee Information Setup</h1>
-<hr />
-
-<form id="customerForm" method="post" asp-action="Save" enctype="multipart/form-data">
-    <div class="d-flex justify-content-center mb-2">
-        <button type="submit" id="saveBtn" class="btn btn-success me-1">Save</button>
-        <button type="submit" id="editBtn" class="btn btn-warning me-1" style="display:none">Edit</button>
-        <button type="button" id="btnDelete" class="btn btn-danger">Delete</button>&nbsp;
-        <button type="reset" class="btn btn-info">Clear</button>
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Trainee Management</h2>
     </div>
-    <div class="container">
-        <div class="row">
-            <div class="col-1"></div>
-            <div class="col-5">
-                <div class="row mb-2">
-                    <label class="col-form-label col-form-label-sm col-3">Trainee Id</label>
-                    <div class="col-7">
-                        <input id="TraineeId" name="TraineeId" class="form-control form-control-sm" />
-                    </div>
-                    <div class="col-2">
+
+    <div class="premium-card mb-5">
+        <div class="premium-card-header">
+            <h4 class="mb-0 fw-bold">Trainee Setup</h4>
+        </div>
+        <div class="premium-card-body">
+            <form id="customerForm" method="post" asp-action="Save" enctype="multipart/form-data">
+                <div class="d-flex justify-content-end mb-4 gap-2">
+                    <button type="submit" id="saveBtn" class="btn btn-premium px-4"><i class="bi bi-save me-1"></i> Save</button>
+                    <button type="submit" id="editBtn" class="btn btn-warning px-4 text-white" style="display:none"><i class="bi bi-pencil-square me-1"></i> Update</button>
+                    <button type="button" id="btnDelete" class="btn btn-danger px-4"><i class="bi bi-trash me-1"></i> Delete</button>
+                    <button type="reset" class="btn btn-outline-secondary px-4"><i class="bi bi-x-circle me-1"></i> Clear</button>
+                </div>
+                
+                <div class="row mb-4">
+            <div class="col-md-7">
+                <div class="row mb-3 align-items-center">
+                    <label class="col-sm-3 col-form-label fw-bold text-end">Trainee ID</label>
+                    <div class="col-sm-9">
+                        <input id="TraineeId" name="TraineeId" class="form-control" readonly placeholder="Auto-generated" />
                     </div>
                 </div>
-                <div class="row mb-2">
-                    <label class="col-form-label col-form-label-sm col-3">Name</label>
-                    <div class="col-7">
-                        <input id="Name" name="Name" class="form-control form-control-sm" />
+                <div class="row mb-3 align-items-center">
+                    <label class="col-sm-3 col-form-label fw-bold text-end">Name</label>
+                    <div class="col-sm-9">
+                        <input id="Name" name="Name" class="form-control" placeholder="Full Name" />
                     </div>
                 </div>
-                <div class="row mb-2">
-                    <label class="col-form-label col-form-label-sm col-3">Date Of Birth</label>
-                    <div class="col-7">
-                        <input id="DateOfBirth" name="DateOfBirth" type="date" class="form-control form-control-sm" />
+                <div class="row mb-3 align-items-center">
+                    <label class="col-sm-3 col-form-label fw-bold text-end">Date Of Birth</label>
+                    <div class="col-sm-9">
+                        <input id="DateOfBirth" name="DateOfBirth" type="date" class="form-control" />
                     </div>
                 </div>
-                <div class="row mb-2">
-                    <label class="col-form-label col-form-label-sm col-3">Phone</label>
-                    <div class="col-7">
-                        <input id="Phone" name="Phone" class="form-control form-control-sm" />
+                <div class="row mb-3 align-items-center">
+                    <label class="col-sm-3 col-form-label fw-bold text-end">Phone</label>
+                    <div class="col-sm-9">
+                        <input id="Phone" name="Phone" class="form-control" placeholder="Phone Number" />
                     </div>
                 </div>
-                <div class="row mb-2">
-                    <label class="col-form-label col-form-label-sm col-3">Email</label>
-                    <div class="col-7">
-                        <input id="Email" name="Email" class="form-control form-control-sm" />
+                <div class="row mb-3 align-items-center">
+                    <label class="col-sm-3 col-form-label fw-bold text-end">Email</label>
+                    <div class="col-sm-9">
+                        <input id="Email" name="Email" class="form-control" placeholder="Email Address" />
                     </div>
                 </div>
             </div>
-            <div class="col-5">
-                <div class="row mb-2">
-                    <div class="col-10 offset-4 mb-2 ">
-                        <img id="photoPreview" class="img-thumbnail preview-box " style="width:150px;height:150px;object-fit:fill;" />
+            
+            <div class="col-md-5 d-flex flex-column align-items-center justify-content-center border-start border-light border-2">
+                <div class="mb-3 text-center">
+                    <img id="photoPreview" class="img-thumbnail rounded shadow-sm d-none mb-3" style="width:180px;height:180px;object-fit:cover; border: 3px solid #fff;" />
+                    <div id="photoPlaceholder" class="bg-light d-flex align-items-center justify-content-center rounded shadow-sm mb-3" style="width:180px;height:180px; border: 2px dashed #ccc;">
+                        <span class="text-muted"><i class="bi bi-person fs-1"></i></span>
                     </div>
-                    <label class="col-form-label col-form-label-sm col-3">Photo</label>
-                    <div class="col-7">
-                        <input id="Photo" name="Photo" class="form-control form-control-sm" type="file" accept="image/*" onchange="previewImage(event)" />
-                    </div>
-                    <div class="col-2">
-                    </div>
+                </div>
+                <div class="w-75">
+                    <label class="form-label fw-bold text-center w-100">Profile Photo</label>
+                    <input id="Photo" name="Photo" class="form-control form-control-sm" type="file" accept="image/*" onchange="previewImage(event)" />
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="d-flex justify-content-between ">
-        <div><h3 class="mt-2">Course Enrollment</h3></div>
-        <div>
-            <button id="btnAddEnrollment" type="button" class="btn btn-primary btn-sm addEnrollment"><i class="fa fa-plus"></i></button>
+                <div class="d-flex justify-content-between align-items-center mt-4 mb-3 border-top pt-4">
+                    <h5 class="fw-bold mb-0">Course Enrollment</h5>
+                    <button id="btnAddEnrollment" type="button" class="btn btn-sm btn-premium rounded-pill px-3"><i class="bi bi-plus-circle me-1"></i> Add Course</button>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover text-center">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Branch</th>
+                                <th>Course</th>
+                                <th>Instructor</th>
+                                <th style="width: 100px;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="courseEnrollmentContainer">
+                            <tr class="courseEnrollmentRow" id="courseEnrollmentRow_0">
+                                <td>
+                                    <select id="BranchId" name="Enrollments[0].BranchId" class="form-select branchDropdown">
+                                        <option value="">-- Select Branch --</option>
+                                        @foreach (var branch in ViewBag.Branches as List<Era_1291250.Models.Branch>)
+                                        {
+                                            <option value="@branch.BranchId">@branch.Name</option>
+                                        }
+                                    </select>
+                                </td>
+                                <td>
+                                    <select id="CourseId" name="selectedCourses" class="form-select courseDropdown">
+                                        <option value="">-- Select Course --</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <select id="InstructorId" name="selectedInstructors" class="form-select instructorDropdown">
+                                        <option value="">-- Select Instructor --</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-outline-danger btn-sm btnRemoveEnrollment rounded-circle"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </form>
         </div>
     </div>
-    <div class="d-flex justify-content-center">
-        <div class="col-10">
-            <table class="table table-bordered text-center">
-                <thead>
-                    <tr>
-                        <th>Branch</th>
-                        <th>Course</th>
-                        <th>Instructor</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="courseEnrollmentContainer">
-                    <tr class="courseEnrollmentRow" id="courseEnrollmentRow_0">
-                        <td>
-                            <select id="BranchId" name="Enrollments[0].BranchId" class="form-select form-select-sm branchDropdown">
-                                <option value="">-- Select Branch --</option>
-                                @foreach (var branch in ViewBag.Branches as List<Era_1291250.Models.Branch>)
-                                {
-                                    <option value="@branch.BranchId">@branch.Name</option>
-                                }
-                            </select>
-                        </td>
-                        <td>
-                            <select id="CourseId" name="selectedCourses" class="form-select form-select-sm courseDropdown">
-                                <option value="">-- Select Course --</option>
-                            </select>
-                        </td>
-                        <td>
-                            <select id="InstructorId" name="selectedInstructors" class="form-select form-select-sm instructorDropdown">
-                                <option value="">-- Select Instructor --</option>
-                            </select>
-                        </td>
-                        <td>
-                            <button type="button" class="btn btn-danger btn-sm btnRemoveEnrollment">Delete</button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</form>
 
-<hr />
-<div><h2 class="display-4">Trainee List</h2></div>
-<div class="d-flex justify-content-center">
-    <table id="traineeTable" class="table table-hover table-bordered table-striped shadow-sm">
+    <div class="premium-table-container">
+        <h4 class="fw-bold mb-4">Trainees List</h4>
+        <div class="table-responsive">
+            <table id="traineeTable" class="table table-premium">
         <thead class="table-dark">
             <tr>
                 <th>Trainee Id</th>
@@ -132,16 +134,16 @@
         <tbody>
             @foreach (var trainee in Model)
             {
-                <tr onclick="editTrainee(@trainee.TraineeId)" style="cursor:pointer;">
-                    <td>@trainee.TraineeId</td>
-                    <td>@trainee.Name</td>
+                <tr onclick="editTrainee(@trainee.TraineeId)" style="cursor:pointer;" class="align-middle">
+                    <td class="fw-bold">#@trainee.TraineeId</td>
+                    <td class="fw-bold text-primary">@trainee.Name</td>
                     <td>@trainee.DateOfBirth.ToShortDateString()</td>
                     <td>@trainee.Phone</td>
                     <td>@trainee.Email</td>
                     <td>
                         @foreach (var tc in trainee.TraineeCourses)
                         {
-                            <span class="badge bg-info text-dark me-1">
+                            <span class="badge bg-info text-dark me-1 mb-1">
                                 @tc.Course?.Name (@tc.Course?.Branch?.Name)
                             </span>
                         }
@@ -149,17 +151,19 @@
                     <td>
                         @if (!string.IsNullOrEmpty(trainee.Photo))
                         {
-                            <img src="~/Images/@trainee.Photo" width="60" height="60" class="img-thumbnail" />
+                            <img src="~/Images/@trainee.Photo" style="width: 50px; height: 50px; object-fit: cover;" class="rounded-circle shadow-sm border border-2 border-white" />
                         }
                         else
                         {
-                            <span class="text-muted">No Photo</span>
+                            <span class="text-muted small">No Photo</span>
                         }
                     </td>
                 </tr>
             }
         </tbody>
     </table>
+        </div>
+    </div>
 </div>
 
 @section Scripts {
@@ -172,8 +176,8 @@
                 const reader = new FileReader();
                 reader.onload = function (e) {
                     preview.src = e.target.result;
-                    preview.classList.remove('preview-box');
                     preview.classList.remove('d-none');
+                    document.getElementById('photoPlaceholder')?.classList.add('d-none');
                 }
                 reader.readAsDataURL(input.files[0]);
             }
@@ -225,7 +229,7 @@
                 const newRow = `
                     <tr class="courseEnrollmentRow" id="courseEnrollmentRow_${enrollmentCount}">
                         <td>
-                            <select name="Enrollments[${enrollmentCount}].BranchId" class="form-select form-select-sm branchDropdown">
+                            <select name="Enrollments[${enrollmentCount}].BranchId" class="form-select branchDropdown">
                                 <option value="">-- Select Branch --</option>
                                 @if (ViewBag.Branches != null)
                                 {
@@ -237,17 +241,17 @@
                             </select>
                         </td>
                         <td>
-                            <select name="selectedCourses" class="form-select form-select-sm courseDropdown">
+                            <select name="selectedCourses" class="form-select courseDropdown">
                                 <option value="">-- Select Course --</option>
                             </select>
                         </td>
                         <td>
-                            <select name="selectedInstructors" class="form-select form-select-sm instructorDropdown">
+                            <select name="selectedInstructors" class="form-select instructorDropdown">
                                 <option value="">-- Select Instructor --</option>
                             </select>
                         </td>
                         <td>
-                            <button type="button" class="btn btn-danger btn-sm btnRemoveEnrollment">Delete</button>
+                            <button type="button" class="btn btn-outline-danger btn-sm btnRemoveEnrollment rounded-circle"><i class="bi bi-trash"></i></button>
                         </td>
                     </tr>
                 `;
@@ -278,9 +282,11 @@
 
                         // 2. Handle Image
                         if (response.photo) {
-                            $("#photoPreview").attr("src", "/Images/" + response.photo).removeClass('preview-box d-none');
+                            $("#photoPreview").attr("src", "/Images/" + response.photo).removeClass('d-none');
+                            $("#photoPlaceholder").addClass('d-none');
                         } else {
                             $("#photoPreview").addClass("d-none");
+                            $("#photoPlaceholder").removeClass('d-none');
                         }
 
                         // 3. Populate Child Data (Courses)
@@ -291,7 +297,7 @@
                                 let row = `
                                     <tr class="courseEnrollmentRow" id="courseEnrollmentRow_${index}">
                                         <td>
-                                            <select name="Enrollments[${index}].BranchId" class="form-select form-select-sm branchDropdown">
+                                            <select name="Enrollments[${index}].BranchId" class="form-select branchDropdown">
                                                 <option value="">-- Select Branch --</option>
                                                 @if (ViewBag.Branches != null)
                                                 {
@@ -303,17 +309,17 @@
                                             </select>
                                         </td>
                                         <td>
-                                            <select name="selectedCourses" class="form-select form-select-sm courseDropdown">
+                                            <select name="selectedCourses" class="form-select courseDropdown">
                                                 <option value="${course.courseId}" selected>${course.courseName || 'Selected Course'}</option>
                                             </select>
                                         </td>
                                         <td>
-                                            <select name="selectedInstructors" class="form-select form-select-sm instructorDropdown">
+                                            <select name="selectedInstructors" class="form-select instructorDropdown">
                                                 <option value="${course.instructorId || ''}" selected>${course.instructorName || '-- Select Instructor --'}</option>
                                             </select>
                                         </td>
                                         <td>
-                                            <button type="button" class="btn btn-danger btn-sm btnRemoveEnrollment">Delete</button>
+                                            <button type="button" class="btn btn-outline-danger btn-sm btnRemoveEnrollment rounded-circle"><i class="bi bi-trash"></i></button>
                                         </td>
                                     </tr>
                                 `;

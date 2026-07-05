@@ -1,8 +1,11 @@
-﻿using Era_1291250.Data;
+using Era_1291250.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
+using Era_1291250.Models;
+using Era_1291250.Constants;
+using System.Security.Claims;
 
 namespace Era_1291250.Controllers
 {
@@ -18,9 +21,10 @@ namespace Era_1291250.Controllers
             this._userManager = _userManager;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            var roles = await _roleManager.Roles.ToListAsync();
+            return View(roles);
         }
         [HttpPost]
         public async Task<IActionResult> CreateRole(string userRole)
@@ -43,8 +47,8 @@ namespace Era_1291250.Controllers
             {
                 msg = "Please enter a valid role name...";
             }
-            ViewBag.msg = msg;
-            return View("Index");
+            TempData["msg"] = msg;
+            return RedirectToAction("Index");
         }
 
         public IActionResult AssignRole()
@@ -87,5 +91,65 @@ namespace Era_1291250.Controllers
             return RedirectToAction("AssignRole");
         }
 
+        [HttpGet]
+        public async Task<IActionResult> ManagePermissions(string roleId)
+        {
+            var role = await _roleManager.FindByIdAsync(roleId);
+            if (role == null)
+                return NotFound();
+
+            var model = new ManageRolePermissionsViewModel
+            {
+                RoleId = roleId,
+                RoleName = role.Name,
+                RoleClaims = new List<RoleClaimsViewModel>()
+            };
+
+            var existingClaims = await _roleManager.GetClaimsAsync(role);
+            var allPermissions = new List<string>();
+            allPermissions.AddRange(Permissions.GeneratePermissionsForModule("Trainees"));
+            allPermissions.AddRange(Permissions.GeneratePermissionsForModule("Courses"));
+            allPermissions.AddRange(Permissions.GeneratePermissionsForModule("Instructors"));
+            allPermissions.AddRange(Permissions.GeneratePermissionsForModule("Branches"));
+
+            foreach (var permission in allPermissions)
+            {
+                var roleClaim = new RoleClaimsViewModel
+                {
+                    Type = "Permission",
+                    Value = permission,
+                    Selected = existingClaims.Any(c => c.Type == "Permission" && c.Value == permission)
+                };
+                model.RoleClaims.Add(roleClaim);
+            }
+
+            return View(model);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ManagePermissions(ManageRolePermissionsViewModel model)
+        {
+            var role = await _roleManager.FindByIdAsync(model.RoleId);
+            if (role == null)
+                return NotFound();
+
+            var claims = await _roleManager.GetClaimsAsync(role);
+            
+            // Remove existing permissions
+            foreach (var claim in claims.Where(c => c.Type == "Permission"))
+            {
+                await _roleManager.RemoveClaimAsync(role, claim);
+            }
+
+            // Add selected permissions
+            var selectedClaims = model.RoleClaims.Where(a => a.Selected).ToList();
+            foreach (var claim in selectedClaims)
+            {
+                await _roleManager.AddClaimAsync(role, new Claim(claim.Type, claim.Value));
+            }
+
+            TempData["msg"] = $"Permissions updated for {role.Name}";
+            return RedirectToAction("Index");
+        }
     }
 }

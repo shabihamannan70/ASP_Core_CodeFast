@@ -1,45 +1,55 @@
-﻿@model Era_1291250.Models.Course
+@model Era_1291250.Models.Course
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Delete Course";
 }
 
-<h1>Delete</h1>
-
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>Course</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Duration)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Duration)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Fee)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Fee)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Branch)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Branch.Address)
-        </dd>
-    </dl>
-    
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="CourseId" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
-    </form>
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="premium-card border border-danger">
+                <div class="premium-card-header bg-danger text-white">
+                    <h4 class="mb-0 fw-bold"><i class="bi bi-exclamation-triangle-fill me-2"></i> Confirm Delete</h4>
+                </div>
+                <div class="premium-card-body">
+                    <h5 class="text-danger mb-4">Are you sure you want to delete this course?</h5>
+                    
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted mb-2">
+                            @Html.DisplayNameFor(model => model.Name)
+                        </dt>
+                        <dd class="col-sm-8 fw-bold mb-2">
+                            @Html.DisplayFor(model => model.Name)
+                        </dd>
+                        <dt class="col-sm-4 text-muted mb-2">
+                            @Html.DisplayNameFor(model => model.Duration)
+                        </dt>
+                        <dd class="col-sm-8 fw-bold mb-2">
+                            @Html.DisplayFor(model => model.Duration)
+                        </dd>
+                        <dt class="col-sm-4 text-muted mb-2">
+                            @Html.DisplayNameFor(model => model.Fee)
+                        </dt>
+                        <dd class="col-sm-8 fw-bold mb-2">
+                            $@Html.DisplayFor(model => model.Fee)
+                        </dd>
+                        <dt class="col-sm-4 text-muted mb-4">
+                            Branch
+                        </dt>
+                        <dd class="col-sm-8 fw-bold mb-4">
+                            <span class="badge bg-secondary">@Html.DisplayFor(model => model.Branch.Name)</span>
+                        </dd>
+                    </dl>
+                    
+                    <hr class="mb-4" />
+                    
+                    <form asp-action="Delete" class="d-flex justify-content-between align-items-center">
+                        <input type="hidden" asp-for="CourseId" />
+                        <a asp-action="Index" class="btn btn-outline-secondary px-4 rounded-pill">Cancel</a>
+                        <button type="submit" class="btn btn-danger px-4 rounded-pill">Yes, Delete It</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

@@ -1,0 +1,70 @@
+@model Era_1291250.Models.Trainee
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Trainee Profile</h2>
+    </div>
+
+    @if (TempData["msg"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["msg"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (ViewBag.PendingRequest != null)
+    {
+        <div class="alert alert-warning shadow-sm d-flex align-items-center">
+            <i class="bi bi-exclamation-triangle-fill fs-4 me-3 text-warning"></i>
+            <div>
+                <strong>Update Pending!</strong> You have a profile update request waiting for admin approval. 
+                <br /><small class="text-muted">Requested on @ViewBag.PendingRequest.RequestDate.ToString("MMM dd, yyyy HH:mm")</small>
+            </div>
+        </div>
+    }
+
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="premium-card text-center position-relative">
+                <div class="pt-5 pb-3">
+                    @if (!string.IsNullOrEmpty(Model.Photo))
+                    {
+                        <img src="~/Images/@Model.Photo" alt="@Model.Name" class="rounded-circle shadow border border-4 border-white" style="width: 150px; height: 150px; object-fit: cover; z-index: 2; position: relative;" />
+                    }
+                    else
+                    {
+                        <div class="bg-light rounded-circle shadow border border-4 border-white d-inline-flex align-items-center justify-content-center mx-auto" style="width: 150px; height: 150px; z-index: 2; position: relative;">
+                            <i class="bi bi-person text-secondary" style="font-size: 5rem;"></i>
+                        </div>
+                    }
+                </div>
+                
+                <div class="premium-card-body pt-0 px-4 pb-4">
+                    <h4 class="fw-bold mb-1">@Model.Name</h4>
+                    <span class="badge bg-info text-dark px-3 py-2 rounded-pill mb-4"><i class="bi bi-mortarboard-fill"></i> Trainee</span>
+                    
+                    <ul class="list-unstyled text-start bg-light rounded p-4 shadow-sm mb-4">
+                        <li class="mb-3 border-bottom pb-2">
+                            <strong class="text-muted d-block small text-uppercase">Email Address</strong>
+                            <span><i class="bi bi-envelope-fill text-primary me-2"></i> @Model.Email</span>
+                        </li>
+                        <li class="mb-3 border-bottom pb-2">
+                            <strong class="text-muted d-block small text-uppercase">Phone Number</strong>
+                            <span><i class="bi bi-telephone-fill text-primary me-2"></i> @Model.Phone</span>
+                        </li>
+                        <li>
+                            <strong class="text-muted d-block small text-uppercase">Date of Birth</strong>
+                            <span><i class="bi bi-calendar-event-fill text-primary me-2"></i> @Model.DateOfBirth.ToString("MMM dd, yyyy")</span>
+                        </li>
+                    </ul>
+                    
+                    <a asp-action="EditTrainee" asp-route-id="@Model.TraineeId" class="btn btn-premium w-100 rounded-pill py-2 fw-bold"><i class="bi bi-pencil-square me-2"></i> Request Profile Update</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

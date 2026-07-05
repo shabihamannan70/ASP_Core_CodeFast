@@ -1,25 +1,26 @@
-﻿@model IEnumerable<Era_1291250.Models.Instructor>
+@model IEnumerable<Era_1291250.Models.Instructor>
 
-<div class="row">
+<div class="row g-4">
     @foreach (var instructor in Model)
     {
-        <div class="col-md-4 mb-4">
-            <div class="card h-100  shadow-sm">
-                <div class="card-header text-center bg-light">
-                    <img src="~/Images/@instructor.Photo" alt="Photo" class="card-img-top" style="width:180px;height:200px; object-fit:cover;" />
+        <div class="col-md-4">
+            <div class="premium-card h-100 text-center position-relative">
+                <div class="pt-4 pb-2">
+                    <img src="~/Images/@instructor.Photo" alt="@instructor.Name" class="rounded-circle shadow-sm border border-3 border-white" style="width:120px;height:120px; object-fit:cover;" />
+                </div>
+                <div class="premium-card-body pt-0 pb-3">
+                    <h5 class="fw-bold mb-1">@instructor.Name</h5>
+                    <p class="text-muted small mb-3">@instructor.Course?.Name Instructor</p>
                     
-                </div>
-                <div class="card-body">
-                    <ul class="list-unstyled">
-                        <li><h5 class="fw-bold">@instructor.Name</h5></li>
-                        <li><b>📞 Phone:</b> @instructor.Phone</li>
-                        <li><b>✉️ Email:</b> @instructor.Email</li>
-                        <li><b>📘 Course:</b> @instructor.Course?.Name</li>
+                    <ul class="list-unstyled text-start bg-light rounded p-3 mb-4">
+                        <li class="mb-2"><i class="bi bi-telephone-fill text-primary me-2"></i> @instructor.Phone</li>
+                        <li><i class="bi bi-envelope-fill text-primary me-2"></i> @instructor.Email</li>
                     </ul>
-                </div>
-                <div class="card-footer d-flex justify-content-between">
-                    <a asp-action="Edit" asp-route-id="@instructor.InstructorId" class="btn btn-outline-success btn-sm">Edit</a>
-                    <a asp-action="Delete" asp-route-id="@instructor.InstructorId" class="btn btn-outline-danger btn-sm">Delete</a>
+                    
+                    <div class="d-flex justify-content-center gap-2">
+                        <a asp-action="Edit" asp-route-id="@instructor.InstructorId" class="btn btn-outline-primary btn-sm rounded-pill px-3"><i class="bi bi-pencil-square"></i> Edit</a>
+                        <a asp-action="Delete" asp-route-id="@instructor.InstructorId" class="btn btn-outline-danger btn-sm rounded-pill px-3"><i class="bi bi-trash"></i> Delete</a>
+                    </div>
                 </div>
             </div>
         </div>

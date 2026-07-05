@@ -17,7 +17,7 @@ namespace Era_1291250.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.2")
+                .HasAnnotation("ProductVersion", "10.0.9")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -112,6 +112,45 @@ namespace Era_1291250.Migrations
                     b.ToTable("Instructors");
                 });
 
+            modelBuilder.Entity("Era_1291250.Models.InstructorEditRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("InstructorId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsApproved")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsRejected")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("RequestDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("RequestedEmail")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RequestedName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RequestedPhone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RequestedPhoto")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InstructorId");
+
+                    b.ToTable("InstructorEditRequests");
+                });
+
             modelBuilder.Entity("Era_1291250.Models.Trainee", b =>
                 {
                     b.Property<int>("TraineeId")
@@ -172,6 +211,48 @@ namespace Era_1291250.Migrations
                     b.ToTable("TraineeCourses");
                 });
 
+            modelBuilder.Entity("Era_1291250.Models.TraineeEditRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("IsApproved")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsRejected")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("RequestDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("RequestedDateOfBirth")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("RequestedEmail")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RequestedName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RequestedPhone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RequestedPhoto")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TraineeId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TraineeId");
+
+                    b.ToTable("TraineeEditRequests");
+                });
+
             modelBuilder.Entity("Era_1291250.Models.Course", b =>
                 {
                     b.HasOne("Era_1291250.Models.Branch", "Branch")
@@ -192,6 +273,17 @@ namespace Era_1291250.Migrations
                         .IsRequired();
 
                     b.Navigation("Course");
+                });
+
+            modelBuilder.Entity("Era_1291250.Models.InstructorEditRequest", b =>
+                {
+                    b.HasOne("Era_1291250.Models.Instructor", "Instructor")
+                        .WithMany()
+                        .HasForeignKey("InstructorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Instructor");
                 });
 
             modelBuilder.Entity("Era_1291250.Models.TraineeCourse", b =>
@@ -215,6 +307,17 @@ namespace Era_1291250.Migrations
                     b.Navigation("Course");
 
                     b.Navigation("Instructor");
+
+                    b.Navigation("Trainee");
+                });
+
+            modelBuilder.Entity("Era_1291250.Models.TraineeEditRequest", b =>
+                {
+                    b.HasOne("Era_1291250.Models.Trainee", "Trainee")
+                        .WithMany()
+                        .HasForeignKey("TraineeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Trainee");
                 });

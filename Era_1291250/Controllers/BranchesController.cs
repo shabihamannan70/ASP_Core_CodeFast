@@ -1,17 +1,18 @@
-﻿using Era_1291250.Models;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using Era_1291250.Models;
+
+using Microsoft.AspNetCore.Authorization;
+using Era_1291250.Constants;
 
 namespace Era_1291250.Controllers
 {
     [Authorize]
-
     public class BranchesController : Controller
     {
         private readonly TraineeDbContext _context;
@@ -22,12 +23,14 @@ namespace Era_1291250.Controllers
         }
 
         // GET: Branches
+        [Authorize(Policy = Permissions.Branches.View)]
         public async Task<IActionResult> Index()
         {
             return View(await _context.Branches.ToListAsync());
         }
 
         // GET: Branches/Details/5
+        [Authorize(Policy = Permissions.Branches.View)]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -46,6 +49,7 @@ namespace Era_1291250.Controllers
         }
 
         // GET: Branches/Create
+        [Authorize(Policy = Permissions.Branches.Create)]
         public IActionResult Create()
         {
             return View();
@@ -56,6 +60,7 @@ namespace Era_1291250.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Policy = Permissions.Branches.Create)]
         public async Task<IActionResult> Create([Bind("BranchId,Name,Phone,Address")] Branch branch)
         {
             if (ModelState.IsValid)
@@ -68,6 +73,7 @@ namespace Era_1291250.Controllers
         }
 
         // GET: Branches/Edit/5
+        [Authorize(Policy = Permissions.Branches.Edit)]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -88,6 +94,7 @@ namespace Era_1291250.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Policy = Permissions.Branches.Edit)]
         public async Task<IActionResult> Edit(int id, [Bind("BranchId,Name,Phone,Address")] Branch branch)
         {
             if (id != branch.BranchId)
@@ -119,6 +126,7 @@ namespace Era_1291250.Controllers
         }
 
         // GET: Branches/Delete/5
+        [Authorize(Policy = Permissions.Branches.Delete)]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -139,6 +147,7 @@ namespace Era_1291250.Controllers
         // POST: Branches/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Policy = Permissions.Branches.Delete)]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var branch = await _context.Branches.FindAsync(id);

@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Identity.Client;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -79,6 +79,35 @@ namespace Era_1291250.Models
         public int? InstructorId { get; set; }
         public Instructor? Instructor { get; set; } = default!;
     }
+
+    public class InstructorEditRequest
+    {
+        public int Id { get; set; }
+        public int InstructorId { get; set; }
+        public Instructor? Instructor { get; set; }
+        public string? RequestedName { get; set; }
+        public string? RequestedPhone { get; set; }
+        public string? RequestedEmail { get; set; }
+        public string? RequestedPhoto { get; set; }
+        public bool IsApproved { get; set; }
+        public bool IsRejected { get; set; }
+        public DateTime RequestDate { get; set; }
+    }
+
+    public class TraineeEditRequest
+    {
+        public int Id { get; set; }
+        public int TraineeId { get; set; }
+        public Trainee? Trainee { get; set; }
+        public string? RequestedName { get; set; }
+        public DateTime? RequestedDateOfBirth { get; set; }
+        public string? RequestedPhone { get; set; }
+        public string? RequestedEmail { get; set; }
+        public string? RequestedPhoto { get; set; }
+        public bool IsApproved { get; set; }
+        public bool IsRejected { get; set; }
+        public DateTime RequestDate { get; set; }
+    }
     public class TraineeDbContext : DbContext
     {
         public TraineeDbContext(DbContextOptions<TraineeDbContext> options):base(options) 
@@ -90,6 +119,8 @@ namespace Era_1291250.Models
         public DbSet<Instructor> Instructors { get; set; }
         public DbSet<Trainee> Trainees { get; set; }
         public DbSet<TraineeCourse> TraineeCourses { get; set; }
+        public DbSet<InstructorEditRequest> InstructorEditRequests { get; set; }
+        public DbSet<TraineeEditRequest> TraineeEditRequests { get; set; }
 
        
 

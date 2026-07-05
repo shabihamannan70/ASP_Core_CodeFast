@@ -1,51 +1,57 @@
-﻿@{
-    ViewData["Title"] = "Learn .NET Course";
+@{
+    ViewData["Title"] = "EduSync Dashboard";
 }
 
-<div class="container mt-4">
+<div class="container mt-4 mb-5">
 
     <!-- Hero Banner -->
-    <div class="bg-primary text-white text-center p-5 rounded">
-        <h1 class="display-4 fw-bold">Master .NET Development</h1>
-        <p class="lead">Build modern web apps with ASP.NET Core MVC, C#, and Entity Framework.</p>
-        <a href="/Trainees/Index" class="btn btn-light btn-lg">Enroll Now</a>
+    <div class="p-5 rounded text-white mb-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); box-shadow: 0 10px 30px rgba(118, 75, 162, 0.3);">
+        <h1 class="display-4 fw-bold mb-3">Master .NET Development</h1>
+        <p class="lead mb-4">Build modern web apps with ASP.NET Core MVC, C#, and Entity Framework.</p>
+        <a href="/Trainees/Index" class="btn btn-light btn-lg text-primary fw-bold px-4 rounded-pill">Enroll Now</a>
     </div>
 
     <!-- Course Highlights -->
-    <h2 class="mt-5 mb-3 text-center">Course Modules</h2>
-    <div class="row g-4">
+    <h2 class="mb-4 text-center fw-bold">Course Modules</h2>
+    <div class="row g-4 mb-5">
         <!-- C# Fundamentals -->
         <div class="col-md-4">
-            <div class="card h-100 shadow-sm">
-                
-                <div class="card-body">
-                    <h5 class="card-title">C# Fundamentals</h5>
-                    <p class="card-text">Learn syntax, OOP concepts, and problem-solving with C#.</p>
-                    <span class="badge bg-success">Beginner Friendly</span>
+            <div class="premium-card h-100">
+                <div class="premium-card-body text-center">
+                    <div class="mb-3">
+                        <i class="bi bi-code-slash fs-1 text-primary"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">C# Fundamentals</h5>
+                    <p class="card-text text-muted">Learn syntax, OOP concepts, and problem-solving with C#.</p>
+                    <span class="badge bg-success rounded-pill px-3 py-2">Beginner Friendly</span>
                 </div>
             </div>
         </div>
 
         <!-- ASP.NET Core MVC -->
         <div class="col-md-4">
-            <div class="card h-100 shadow-sm">
-                
-                <div class="card-body">
-                    <h5 class="card-title">ASP.NET Core MVC</h5>
-                    <p class="card-text">Build dynamic web applications with controllers, views, and models.</p>
-                    <span class="badge bg-info">Most Popular</span>
+            <div class="premium-card h-100">
+                <div class="premium-card-body text-center">
+                    <div class="mb-3">
+                        <i class="bi bi-browser-chrome fs-1 text-info"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">ASP.NET Core MVC</h5>
+                    <p class="card-text text-muted">Build dynamic web applications with controllers, views, and models.</p>
+                    <span class="badge bg-info rounded-pill px-3 py-2 text-white">Most Popular</span>
                 </div>
             </div>
         </div>
 
         <!-- Entity Framework Core -->
         <div class="col-md-4">
-            <div class="card h-100 shadow-sm">
-                
-                <div class="card-body">
-                    <h5 class="card-title">Entity Framework Core</h5>
-                    <p class="card-text">Work with databases using LINQ, migrations, and relationships.</p>
-                    <span class="badge bg-warning">Hands-On</span>
+            <div class="premium-card h-100">
+                <div class="premium-card-body text-center">
+                    <div class="mb-3">
+                        <i class="bi bi-database fs-1 text-warning"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Entity Framework Core</h5>
+                    <p class="card-text text-muted">Work with databases using LINQ, migrations, and relationships.</p>
+                    <span class="badge bg-warning rounded-pill px-3 py-2 text-dark">Hands-On</span>
                 </div>
             </div>
         </div>
@@ -53,22 +59,28 @@
    
 
     <!-- Features -->
-    <h2 class="mt-5 mb-3 text-center">Why Choose Us?</h2>
+    <h2 class="mt-5 mb-4 text-center fw-bold">Why Choose Us?</h2>
     <div class="row text-center g-4">
         <div class="col-md-4">
-            <i class="bi bi-laptop fs-1 text-primary"></i>
-            <h5 class="mt-2">Real Projects</h5>
-            <p>Apply your skills by building e-commerce and management systems.</p>
+            <div class="premium-card p-4 h-100 border-0">
+                <i class="bi bi-laptop fs-1 text-primary mb-3 d-block"></i>
+                <h5 class="fw-bold">Real Projects</h5>
+                <p class="text-muted">Apply your skills by building e-commerce and management systems.</p>
+            </div>
         </div>
         <div class="col-md-4">
-            <i class="bi bi-people fs-1 text-primary"></i>
-            <h5 class="mt-2">Expert Mentors</h5>
-            <p>Learn from experienced developers and industry professionals.</p>
+            <div class="premium-card p-4 h-100 border-0">
+                <i class="bi bi-people fs-1 text-primary mb-3 d-block"></i>
+                <h5 class="fw-bold">Expert Mentors</h5>
+                <p class="text-muted">Learn from experienced developers and industry professionals.</p>
+            </div>
         </div>
         <div class="col-md-4">
-            <i class="bi bi-award fs-1 text-primary"></i>
-            <h5 class="mt-2">Certification</h5>
-            <p>Earn a certificate to boost your career opportunities.</p>
+            <div class="premium-card p-4 h-100 border-0">
+                <i class="bi bi-award fs-1 text-primary mb-3 d-block"></i>
+                <h5 class="fw-bold">Certification</h5>
+                <p class="text-muted">Earn a certificate to boost your career opportunities.</p>
+            </div>
         </div>
     </div>
    
