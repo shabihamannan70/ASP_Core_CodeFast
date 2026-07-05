@@ -49,7 +49,8 @@ A robust and modern ASP.NET Core MVC web application designed to manage trainees
 3.  **Apply Migrations**
     *   Open the Package Manager Console (PMC) in Visual Studio and run:
         ```powershell
-        Update-Database
+       Update-Database -Context ApplicationDbContext
+	    Update-Database -Context TraineeDbContext
         ```
     *   *Alternatively, using the .NET CLI:*
         ```bash
